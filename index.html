@@ -1,0 +1,325 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+
+<style>
+html { scroll-behavior: smooth; }
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  color:#3b2f2f;
+}
+
+header{
+  background:linear-gradient(90deg,#8d6e63,#bcaaa4);
+  color:white;
+  text-align:center;
+  padding:15px;
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:1000;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  margin:0  12px;
+  font-weight:500;
+}
+nav a:hover{ color:#ffcc80; }
+
+.hero{
+  padding-top:90px;
+  text-align:center;
+  background:linear-gradient(90deg,#8d6e63,#bcaaa4);
+}
+#text{ font-size:35px; font-weight:600; }
+
+.page{
+  padding:80px 8%;
+}
+
+.page:nth-child(odd){ background:#fdf6e3; }
+.page:nth-child(even){ background:#f7efe0; }
+
+
+.about-container{
+  display:flex;
+  align-items:center;
+  gap:40px;
+}
+.about-text{ flex:1; }
+.about-img{ flex:1; text-align:center; }
+
+.about-img img{
+  width:260px;
+  border-radius:15px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.15);
+}
+
+#type{
+      font-family: monospace;
+      font-size: 30px;
+      font-weight: bold;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid #d84315;
+      width: fit-content;
+      animation: blink 0.8s step-end infinite;
+}
+
+.social{
+  margin-top:15px;
+}
+.social img{
+  width:35px;
+  height:35px;
+  border-radius:50%;
+  margin:8px;
+  border:2px solid white;
+}
+
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:#fff8e1;
+}
+th,td{
+  border:1px solid #d0bfa6;
+  padding:18px;
+  text-align:center;
+}
+th{
+  background:#8d6e63;
+  color:white;
+}
+
+
+.but{
+  background:#ff8a65;
+  color:white;
+  border:none;
+  padding:10px 16px;
+  border-radius:12px;
+  margin:6px;
+  cursor:pointer;
+}
+.but:hover{
+  background:#d84315;
+  transform:scale(1.05);
+}
+
+
+.projects{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.card{
+  flex:1;
+  background:#fff3e0;
+  padding:15px;
+  border-radius:15px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.1);
+}
+
+
+.cert-container{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  justify-content:center;
+}
+.cert{
+  width:280px;
+  height:240px;
+  border-radius:10px;
+}
+
+
+input,textarea{
+  width:90%;
+  padding:8px;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+
+footer{
+  background:linear-gradient(90deg,#8d6e63,#bcaaa4);
+  color:white;
+  text-align:center;
+  padding:12px;
+}
+
+@media(max-width:768px){
+
+  nav a{ display:inline-block; margin:6px; }
+
+  .about-container{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .projects{
+    flex-direction:column;
+  }
+
+  #type{ font-size:22px; }
+
+  th,td{ padding:10px; font-size:14px; }
+
+  .cert{ width:90%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<a href="#about">About</a>
+<a href="#education">Education Details</a>
+<a href="#projects">Skills and Mini Projects</a>
+<a href="#certificate">Certificates</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<div class="hero">
+<h1 id="text"></h1>
+</div>
+
+<section class="page" id="about">
+<div class="about-container">
+<div class="about-text">
+<h1>👧 About Me</h1>
+<p id="type"></p>
+<p>
+I am an Information Technology student with interest in web development.
+I enjoy creating websites using HTML, CSS, and JavaScript.
+My goal is to become a skilled IT professional.
+</p>
+<b>Reach me easily by tapping the icons below!</b>
+<div class="social">
+<a href="mailto:sandmtm2411@gmail.com"><img src="images/mail.jpg"></a>
+<a href="https://wa.me/918681083176"><img src="images/what.jpg"></a>
+<a href="https://www.instagram.com/sandhiyaa._.2"><img src="images/insta.png"></a>
+<a href="https://www.linkedin.com/in/sandhiya-g-06941a329"><img src="images/link.jpg"></a>
+</div>
+</div>
+
+<div class="about-img">
+<img src="images/image.jpg">
+</div>
+</div>
+</section>
+
+<section class="page" id="education">
+<h1>🎓 Educational Details</h1>
+<table>
+<tr><th>S.No</th><th>Qualification</th><th>Score</th><th>Institution</th></tr>
+<tr><td>1</td><td>SSLC</td><td>449 (school first)</td><td>GOVT High School, Manbarai</td></tr>
+<tr><td>2</td><td>HSC</td><td>554 (class first)</td><td>Trichirappalli District Government Model School</td></tr>
+<tr><td>3</td><td>B.Tech (IT)</td><td>7.94 CGPA</td><td>Sri Venkateswara College of Engineering</td></tr>
+</table>
+</section>
+
+<section class="page" id="projects">
+<h1>👩‍💻 Technical Skills</h1>
+<button class="but">C</button>
+<button class="but">C++</button>
+<button class="but">HTML & CSS</button>
+<button class="but">SQL</button>
+<button class="but">Javascript</button>
+<button class="but">Data Structures and Algorithms Using C</button>
+
+<h1>💻 My Mini Projects</h1>
+<div class="projects">
+<div class="card">
+<p>Developed a mini calculator application using JavaScript to perform basic arithmetic operations with an interactive user interface</p>
+<button class="but"><a href="calculator.html" style="color:white;text-decoration:none;">Calculator</a></button>
+</div>
+<div class="card">
+<p>Developed a JavaScript-based Car Simulator application using object-oriented programming concepts to simulate basic car operations such as start, stop, and acceleration.</p>
+<button class="but"><a href="car.html" style="color:white;text-decoration:none;">Car Simulator</a></button>
+</div>
+</div>
+</section>
+
+<section class="page" id="certificate">
+<h1>📜 Certificates</h1>
+<div class="cert-container">
+<a href="images/cert1.jpg" target="_blank">
+      <img src="images/cert1.jpg" class="cert">
+    </a>
+    <a href="images/cert2.jpg" target="_blank">
+      <img src="images/cert2.jpg" class="cert">
+    </a>
+    <a href="images/cert3.jpg" target="_blank">
+      <img src="images/cert3.jpg" class="cert">
+    </a>
+    <a href="images/cert4.jpg" target="_blank">
+      <img src="images/cert4.jpg" class="cert">
+    </a>
+    <a href="images/cert5.jpg" target="_blank">
+      <img src="images/cert5.jpg" class="cert">
+    </a>
+    <a href="images/cert6.jpg" target="_blank">
+      <img src="images/cert6.jpg" class="cert">
+    </a>
+</div>
+</section>
+
+<section class="page" id="contact">
+<h1>☎ Contact Form</h1>
+<form action="https://script.google.com/macros/s/AKfycbxiNMU3ZxnMKnOlx4cYnGzzKQaVM4hDrdPlf7-_hoFsYxqu6iovXnreuCjvUTSON_Sl/exec"
+method="POST" onsubmit="return check()">
+<p>Name:<br><input type="text" id="name" name="name"></p>
+<p>Email:<br><input type="text" id="email" name="email"></p>
+<p>Your Query:<br><textarea id="message" name="message" rows="4"></textarea></p>
+<button class="but">Submit</button>
+</form>
+</section>
+
+<footer>
+<p>@2025 My Portfolio | Designed by Sandhiya</p>
+</footer>
+
+<script>
+let headerText="WELCOME TO MY PORTFOLIO";
+let h=0;
+function typeHeader(){
+ if(h<headerText.length){
+  document.getElementById("text").innerHTML+=headerText.charAt(h);
+  h++; setTimeout(typeHeader,200);
+ }}
+typeHeader();
+
+let aboutText="Hi I'm Sandhiya";
+let a=0;
+function typeAbout(){
+ if(a<aboutText.length){
+  document.getElementById("type").innerHTML+=aboutText.charAt(a);
+  a++; 
+  setTimeout(typeAbout,400);
+ }
+}
+typeAbout();
+
+function check(){
+ let n=name.value,e=email.value,m=message.value;
+ if(n==""||e==""||m==""){alert("Please fill all fields!");return false;}
+ if(!e.includes("@")){alert("Invalid email format!");return false;}
+ return true;
+}
+</script>
+
+</body>
+</html>

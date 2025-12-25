@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Simulator</title>
+
+  <style>
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background-color: #f7f3ee;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      width: 320px;
+      text-align: center;
+      border-top: 6px solid #4b3f2f;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: #4b3f2f;
+    }
+
+    input {
+      margin: 6px 0;
+      padding: 10px;
+      width: 90%;
+      font-size: 15px;
+      border-radius: 8px;
+      border: 1px solid #cfc7be;
+      outline: none;
+    }
+
+    button {
+      margin: 6px 0;
+      padding: 10px;
+      width: 90%;
+      font-size: 15px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      background-color: #c36f3a;
+      color: white;
+      font-weight: 600;
+    }
+
+    #output {
+      margin-top: 15px;
+      min-height: 60px;
+      background: #f1ece6;
+      padding: 12px;
+      border-radius: 10px;
+      text-align: left;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>🚗 Car Simulator</h2>
+
+  <input type="text" id="make" placeholder="Enter car make">
+  <input type="text" id="model" placeholder="Enter car model">
+  <input type="number" id="year" placeholder="Enter car year">
+
+  <button onclick="createCar()">Create Car</button>
+
+  <hr>
+
+  <button onclick="startCar()">Start</button>
+  <button onclick="stopCar()">Stop</button>
+  <button onclick="accelerateCar()">Accelerate</button>
+
+  <div id="output"></div>
+</div>
+
+<script>
+  let myCar;
+
+  class Car {
+    constructor(make, model, year) {
+      this.make = make;
+      this.model = model;
+      this.year = year;
+      this.isRunning = false;
+      this.speed = 0;
+    }
+
+    start() {
+      if (!this.isRunning) {
+        this.isRunning = true;
+        return `${this.make} ${this.model} started.`;
+      } else {
+        return `${this.make} ${this.model} is already running.`;
+      }
+    }
+
+    stop() {
+      if (this.isRunning) {
+        this.isRunning = false;
+        this.speed = 0;
+        return `${this.make} ${this.model} stopped.`;
+      } else {
+        return `${this.make} ${this.model} is already stopped.`;
+      }
+    }
+
+    accelerate(amount = 10) {
+      if (this.isRunning) {
+        this.speed += amount;
+        return `${this.make} ${this.model} accelerated to ${this.speed} km/h.`;
+      } else {
+        return `Start the ${this.make} ${this.model} first!`;
+      }
+    }
+  }
+
+  function createCar() {
+    const make = document.getElementById('make').value;
+    const model = document.getElementById('model').value;
+    const year = document.getElementById('year').value;
+
+    if (make && model && year) {
+      myCar = new Car(make, model, year);
+      document.getElementById('output').innerText =
+        `Created car: ${make} ${model} (${year})`;
+    } else {
+      alert("Please fill all fields!");
+    }
+  }
+
+  function startCar() {
+    if (myCar) {
+      document.getElementById('output').innerText = myCar.start();
+    } else {
+      alert("Create a car first!");
+    }
+  }
+
+  function stopCar() {
+    if (myCar) {
+      document.getElementById('output').innerText = myCar.stop();
+    } else {
+      alert("Create a car first!");
+    }
+  }
+
+  function accelerateCar() {
+    if (myCar) {
+      document.getElementById('output').innerText = myCar.accelerate();
+    } else {
+      alert("Create a car first!");
+    }
+  }
+</script>
+
+</body>
+</html>
